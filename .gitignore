@@ -1,0 +1,4 @@
+dist/
+.lzc-cli-cache/
+.local-work/
+.local-backup/
