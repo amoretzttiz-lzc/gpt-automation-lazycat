@@ -1,0 +1,15 @@
+[Unit]
+Description=PayCore SOCKS5 gateway (JP)
+After=network.target
+
+[Service]
+Type=simple
+EnvironmentFile=-/opt/paycore/config/gateway.env
+ExecStart=/opt/paycore/venv/bin/python /opt/paycore/tools/socks5_gateway.py --upstream ${PAYCORE_GW_JP_UPSTREAM} --port 18081
+Restart=always
+RestartSec=5
+StandardOutput=append:/opt/paycore/logs/gw-jp.log
+StandardError=append:/opt/paycore/logs/gw-jp.log
+
+[Install]
+WantedBy=multi-user.target
