@@ -1,0 +1,16 @@
+application:
+  image: embed:runtime
+  subdomain: gptauto
+  upstreams:
+    # 主面板（Vue3 + FastAPI，127.0.0.1:8765）。
+    # embed:runtime 下后端进程须由 lzcinit 按 backend_launch_command 拉起：
+    # /entrypoint.sh 做持久化 symlink 后 exec supervisord，
+    # 由 supervisord 统管面板（8765）与 paycore（8787）两个后端。
+    - location: /
+      backend: http://127.0.0.1:8765
+      backend_launch_command: sh -c 'exec /entrypoint.sh'
+    # PayCore 支付后端控制台：走 paycore-<subdomain>.<box域> 子域，
+    # 两个服务都假设挂在根路径，故用域名前缀分流而非路径前缀。
+    - location: /
+      domain_prefix: paycore
+      backend: http://127.0.0.1:8787

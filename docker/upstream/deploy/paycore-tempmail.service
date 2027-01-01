@@ -1,0 +1,14 @@
+[Unit]
+Description=PayCore tempmail bridge
+After=network.target
+
+[Service]
+Type=simple
+ExecStart=/opt/paycore/venv/bin/python /opt/paycore/tools/tempmail_bridge.py --port 18090
+Restart=always
+RestartSec=5
+StandardOutput=append:/opt/paycore/logs/tempmail.log
+StandardError=append:/opt/paycore/logs/tempmail.log
+
+[Install]
+WantedBy=multi-user.target
